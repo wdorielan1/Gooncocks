@@ -22,7 +22,7 @@ import os
 import re
 from html import escape
 
-from awards import compute_awards, identity, rank_teams
+from awards import compute_awards, goon_prize, identity, rank_teams
 import weekly_history
 
 SITE_URL = "https://stats.gooncocks.com"
@@ -1028,7 +1028,9 @@ def render_html(week, matchups, is_sample=True, bonus_note=None, standings=None,
     goon_name = _who(g["team"], g.get("manager"))
     cock_name = _who(c["team"], c.get("manager"))
     goon_lines = details.get("goon") or []
-    hero_sub = f"{g['score']:.2f} points. $50 richer. "
+    prize = goon_prize(week)  # 0 in the playoffs
+    goon_tag = f"${prize} and bragging rights" if prize else "Bragging rights only"
+    hero_sub = f"{g['score']:.2f} points. " + (f"${prize} richer. " if prize else "")
     hero_sub += link(escape(goon_lines[0])) + "." if goon_lines else "Plenty to say in the group chat."
     headline_class = ' class="long"' if len(identity(g["team"], g.get("manager"))) > 9 else ""
 
@@ -1113,7 +1115,7 @@ def render_html(week, matchups, is_sample=True, bonus_note=None, standings=None,
         <h3 id="goon-title"><span class="big-word">GOON</span><span class="big-of">OF THE WEEK</span></h3>
         <p class="big-name{_name_size(g)}">{goon_name}</p>
         <p class="big-pts">{g['score']:.2f} POINTS</p>
-        <p class="big-tag">$50 and bragging rights</p>
+        <p class="big-tag">{goon_tag}</p>
         {_receipts(goon_lines[1:], link)}
       </div>
     </article>

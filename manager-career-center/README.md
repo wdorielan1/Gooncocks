@@ -75,8 +75,9 @@ typed into the page by hand.
     back, and 1st takes the rest of the pot (buy-in × teams).
   - **Confirmed buy-ins:** 2025 $150, 2024 $200, and 2023, 2022 and 2021 $150.
   - **Earlier years** assume $150. Those seasons are marked "Estimated".
-  - **2026:** $225 buy-in, $1,200 / $400 for 1st / 2nd, no 3rd-place payout,
-    and $50 per Goon of the Week.
+  - **2026:** $225 buy-in, $1,200 / $350 for 1st / 2nd, no 3rd-place payout,
+    and $50 per Goon of the Week in the 14 regular-season weeks (playoffs,
+    weeks 15-17, pay no weekly money).
   - "Net" subtracts the buy-ins for every season played.
 - **"Unavailable"** is shown when the data can't support a number. It never
   shows as 0.

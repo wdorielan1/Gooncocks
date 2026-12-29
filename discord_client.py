@@ -10,6 +10,8 @@ import json
 import re
 import urllib.request
 
+from awards import goon_prize
+
 
 def post_message(webhook_url, content, username=None, mentions=True):
     """Posts a single message. Discord caps messages at 2000 characters -
@@ -57,9 +59,10 @@ def build_teaser(week, awards, page_url=None):
     whole recap dumped as text."""
     g = awards["goon"]
     c = awards["cock"]
+    prize = f" · +${goon_prize(week)}" if goon_prize(week) else ""  # no weekly money in the playoffs
     parts = [
         f"🦚 **Gooncocks · Week {week} Recap**",
-        f"🏆 **Goon of the Week**\n{_who(g)}\n{g['score']:.2f} pts · +$50",
+        f"🏆 **Goon of the Week**\n{_who(g)}\n{g['score']:.2f} pts{prize}",
         f"🐓 **Cock of the Week**\n{_who(c)}\n{c['score']:.2f} pts",
     ]
     if page_url:

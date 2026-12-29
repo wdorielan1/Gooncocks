@@ -9,7 +9,8 @@ Award categories, and what they need:
 
   Computed here today, from scoreboard data alone (team score + projected
   score - nothing else):
-    - Goon of the Week      - highest score of the week ($50 stakes)
+    - Goon of the Week      - highest score of the week ($50 stakes in the
+                              regular season; see goon_prize())
     - Cock of the Week      - lowest score of the week (most embarrassing)
     - Biggest Blowout       - largest winning margin
     - Heartbreaker          - smallest losing margin
@@ -36,6 +37,16 @@ Award categories, and what they need:
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import List, Optional
+
+# Goon of the Week pays $50 in the 14 regular-season weeks. Weeks 15-17 are
+# the playoffs, and the rest of the pot goes to 1st and 2nd.
+GOON_PRIZE = 50
+REGULAR_SEASON_WEEKS = 14
+
+
+def goon_prize(week) -> int:
+    """What Goon of the Week pays that week, in dollars: 0 in the playoffs."""
+    return GOON_PRIZE if int(week) <= REGULAR_SEASON_WEEKS else 0
 
 
 @dataclass
@@ -605,7 +616,8 @@ def generate_recap(week, matchups: List[Matchup], extras: Optional[dict] = None)
     lines.append("-" * 60)
 
     g = awards["goon"]
-    lines.append(f"  Goon of the Week: {g['team']} put up {g['score']:.2f} points - takes home the $50")
+    lines.append(f"  Goon of the Week: {g['team']} put up {g['score']:.2f} points"
+                 + (f" - takes home the ${goon_prize(week)}" if goon_prize(week) else ""))
 
     c = awards["cock"]
     lines.append(f"  Cock of the Week: {c['team']} limped to {c['score']:.2f} points - most embarrassing showing of the week")
